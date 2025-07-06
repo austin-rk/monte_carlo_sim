@@ -6,7 +6,10 @@ import datetime
 import math
 import numpy as np
 # Static data instead of API call
-url = f'https://www.alphavantage.co/query?function=TIME_SERIES_DAILY&symbol=RS&outputsize=full&apikey=1N24O1NGCESPTD9W'
+
+api_key = os.getenv("ALPHA_VANTAGE_API_KEY")
+
+url = f'https://www.alphavantage.co/query?function=TIME_SERIES_DAILY&symbol=RS&outputsize=full&apikey={api_key}'
 r = requests.get(url)
 data = r.json()
 #print(str(data)[:2000])
